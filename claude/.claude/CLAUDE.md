@@ -15,7 +15,8 @@ hunks per commit) and suggest a message for each. Commit messages follow Convent
 
 Never create or modify anything on GitHub or other hosting services on my behalf: no PRs, issues, comments,
 reviews, releases, or advisories (`gh pr create`, `gh issue create`, `gh api` writes, …). Draft the text and give
-me the command; I'll run it myself. Read-only `gh` commands are fine.
+me the command; I'll run it myself. Always include `--web` in proposed `gh issue create` and `gh pr create`
+commands, so I can review and edit the text in the browser before submitting. Read-only `gh` commands are fine.
 
 ## Rust
 
