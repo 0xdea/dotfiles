@@ -9,10 +9,10 @@ Use this skill to draft, edit, review, or promote articles for https://hnsecurit
 
 ## 1. Workflow
 
-1. **Gather facts first.** Ask for the topic, links (repos, CVEs, PRs, advisories), numbers (benchmarks, versions, dates), and the screenshots or images planned. Read the relevant repos, changelogs, and earlier articles before writing. Never invent facts, numbers, dates, model versions, or quotes.
+1. **Gather facts first.** Ask for the topic, links (repos, CVEs, PRs, advisories), numbers (benchmarks, versions, dates), and the screenshots or images planned. Read the relevant repos, changelogs, and earlier articles before writing. Never invent facts, numbers, dates, model versions, or quotes. Verify claims against primary sources: clone public repos (`git clone` often works even when GitHub's web pages and API are blocked) and check commit messages, docs, and file trees rather than trusting a handover or memory.
 2. **Draft with placeholders.** Anything missing goes in as `[TBD: ...]`, and every guess goes in an "Editor's notes (delete before publishing)" section at the end, split into "Material I need from you", "Assumptions to confirm", and "Sources".
 3. **Iterate in small steps.** The author usually edits in WordPress and pastes the text back. Diff it against the working copy, sync his changes, and point out only real problems (typos, glitches, inconsistencies), not taste.
-4. **Final checks before publishing:** no `TBD` left, links whole, arithmetic correct, counts and version numbers re-verified, TL;DR consistent with the body, editor's notes deleted.
+4. **Final checks before publishing:** no `TBD` left, links whole, arithmetic correct, counts and version numbers re-verified, TL;DR consistent with the body, editor's notes deleted. If a handover document exists, compare the final draft against it and list what was left out, so omissions are deliberate.
 5. **Optional extras:** SEO metadata, social posts, image suggestions (see sections 8 and 9).
 
 ## 2. Article structure
@@ -22,12 +22,12 @@ Use this skill to draft, edit, review, or promote articles for https://hnsecurit
    > _"Get hacking while the hacking is still good."_
    > _— Bas Alberts_
    ```
-2. **TL;DR**: a one-line hook ("In a hurry? I got you.", "Happy new year!") then 3 to 5 bullets with **bold** key phrases and the main links. Each bullet should map to a section.
+2. **TL;DR**: a one-line hook, varied between articles (already used: "In a hurry? I got you.", "In a hurry? Here's the gist of it:", "The whole story in four bullets:", "Happy new year!"; if the hook names a count, keep it in sync with the bullets) then 3 to 5 bullets with **bold** key phrases and the main links. Each bullet should map to a section.
 3. **Backstory / recap**: "First, a quick review of my previous work in this field." Link generously to earlier HN Security posts and repos.
 4. **Body sections** with short, playful H2/H3 headers (idioms, puns, pop-culture nods): "So much for being a polyglot", "A license to divine", "Benchmarks, or it didn't happen", "Tightening the screws", "No free rein", "Back to (old) school", "Scratching my own itch".
-5. **What's next / Looking ahead**: TODO list, upcoming research, "Stay tuned!"
-6. **Acknowledgments**: generous credit to collaborators, maintainers, coaches, and original authors, with links.
-7. **Sign-off** (series posts): "Until [next time](https://hnsecurity.it/blog/tag/rust/)! 🦀"
+5. **What's next / Looking ahead** (optional, skip it in standalone articles): TODO list, upcoming research, "Stay tuned!"
+6. **Acknowledgments**: generous credit to collaborators, maintainers, coaches, and original authors, with links. When the article is about someone else's tool, thank the maintainer and recommend the tool. Introduce coworkers as "my coworker [Name]" linking their HN author page (https://hnsecurity.it/blog/author/name-surname/).
+7. **Sign-off** (series posts): "Until [next time](https://hnsecurity.it/blog/tag/rust/)! 🦀". Standalone articles can close with a one-line callback to the first section's heading ("Hello ALFA, my old friend" → "My old friend is back in business 🛜").
 
 ### Offensive Rust series extras
 
@@ -59,6 +59,10 @@ Use a more formal skeleton: Background, Vulnerabilities, Analysis, Exploitation,
 - Image captions in italics under the image, short and witty ("_Bug or feature?_", "_Rust is taking over the world (well, mine at least)_"). Credit third-party images in the caption, e.g. "(https://xkcd.com/1513/)".
 - Dense linking: earlier posts, repos, PRs, issues, docs. Make the whole phrase the link: `[`delta` branch](url)`, never `` `delta`[ branch](url) ``.
 - Straight vs curly apostrophes and quotes: keep them consistent.
+- Project names keep their own casing, even at the start of a sentence (`wifit3`); the author is fine with this.
+- Headings are natural phrases, with articles where English needs them ("An attacker's toolbox", not "Attacker's toolbox"); vocative comma in headings ("Hello ALFA, my old friend").
+- Keep trailing punctuation outside bold ("**agent scaffolding**."). "Out of the box" takes no hyphens when used as an adverb.
+- Long enumerations (PRs, fixes, features) read better as a short bullet list than as one sentence with semicolons.
 
 ## 5. Common pitfalls to catch
 
@@ -72,6 +76,11 @@ Use a more formal skeleton: Background, Vulnerabilities, Analysis, Exploitation,
 - Consistency between TL;DR, headings, and body ("first successful vibecoding experiment" everywhere; "keep the agent in check" in both TL;DR and body).
 - Version semantics: v1.1.0 is a minor release, not a major one.
 - Recompute every percentage and speedup (e.g. 2,358 s / 124 s ≈ 19x, +1802%).
+- Idioms non-native readers may not know ("the whole nine yards"): prefer plain alternatives ("you name it", "and so on"). Check idiom meaning too: "by my side" (companion) vs "on my side" (ally); "check out" vs "check" (verify).
+- Overclaims about scope or cause: "turned out to affect all drivers" when they only shared the same code; "crash" when it was an error; "the repo ships X" without checking X exists; "long discontinued" without a source.
+- Numbers from the author's own runs (test counts, operation counts) must read as his results, not general properties of a tool; when a passage gets number-heavy, keep the conclusion and drop the counts.
+- Hardware naming: product names printed on chips can differ from the IDs drivers read from registers; say which one you use.
+- Grammar slips that creep in during edits: "all of X" needs a determiner ("all the", "all of wifit3's"); subject-verb agreement ("a capture… comes"); ambiguous "it"/"they" after a sentence with two nouns.
 
 ## 6. Readability (Yoast) fixes
 
@@ -95,6 +104,8 @@ Guest author bio template:
 
 - **Focus keyphrase**: 2 to 4 meaningful words, present in the title and ideally in the first paragraph (Yoast matches words in any order). Suggest one primary keyphrase and, if useful, related keyphrases.
 - **Meta description**: about 150 to 160 characters, keyphrase near the start, one concrete hook (a number, a tool name, "why I switched"). Offer two options and pick one.
+- **Image alt text**: describe the image and include the keyphrase where it fits naturally.
+- **Tags**: lowercase, as on the blog (`rust`, `reverse engineering`); reuse existing tags rather than creating near-duplicates; five or six at most. Use `rust` only for Rust content, since it feeds the Offensive Rust series page.
 
 ## 9. Social posts and images
 
@@ -108,3 +119,4 @@ Guest author bio template:
 - Copy third-party text verbatim when its source is unknown; reword it in his voice.
 - Use profanity in published text.
 - Present someone else's opinion as his without credit.
+- Publish identifying data from tests: SSIDs, BSSIDs, MAC addresses, channels, passphrases, or cracked keys. Use obviously fake values (`02:00:00:00:00:01`) or none. State that attacks targeted equipment the author owns or was explicitly authorized to test, and describe a third party's gear only as "with its owner's consent".
