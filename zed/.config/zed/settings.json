@@ -48,6 +48,10 @@
   "autosave": "on_focus_change",
   "format_on_save": "modifications_if_available",
   "cli_default_open_behavior": "new_window",
+  "status_bar": {
+    "show_active_file": true,
+    "line_endings_button": true,
+  },
   "git": {
     "inline_blame": {
       "location": "status_bar",
@@ -97,6 +101,7 @@
   "git_panel": {
     "dock": "left",
     "tree_view": true,
+    "file_icons": true,
   },
 
   // ai
